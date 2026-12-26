@@ -1,0 +1,14 @@
+export async function weather() {
+  const location = "kozhikode";
+  const api = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric`;
+  try {
+    const response = await fetch(api);
+    if (!response) {
+      throw new Error(`http error status ${response.status}`);
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("you have some errors", error);
+  }
+}

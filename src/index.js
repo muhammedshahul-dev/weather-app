@@ -1,3 +1,2 @@
 import "./styles.css";
-
-console.log("Webpack template ready!");
+import "./weather.js";
