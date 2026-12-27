@@ -1,6 +1,5 @@
-export async function weather() {
-  const location = "kozhikode";
-  const api = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric`;
+export async function weather(location = "kozhikode", unitGroup = "metric") {
+  const api = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${unitGroup}`;
   try {
     const response = await fetch(api);
     if (!response) {
