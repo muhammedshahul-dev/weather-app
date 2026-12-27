@@ -8,8 +8,34 @@
   <body>
     <div id="app">
       <div>
-        <label for="location">write location</label>
-        <input type="text" />
+        <header class="flex flex-row justify-around py-9">
+          <div class="flex flex-col">
+            <h3 class="text-[20px]">WEATHER</h3>
+            <p class="text-[11px]">VISUAL CROSSING API · SWISS MONO</p>
+          </div>
+          <div class="lg:w-110 sm:w-50 border-2 border-black flex h-11">
+            <input
+              class="border:disabled text-sm outline-none focus:outline-none flex-1 p-3.5"
+              type="search"
+              name="location"
+              id="location"
+              placeholder="type your location"
+            />
+            <button
+              class="bg-black text-white px-3.5 shrink-0 font-semibold"
+              type="submit"
+            >
+              FETCH
+            </button>
+          </div>
+          <div class="border-2 border-black flex">
+            <button id="f-btn" class="flex-1/5 w-13.5">F</button>
+            <button id="c-btn" class="flex-1/5 w-13.5 text-white bg-black">
+              C
+            </button>
+          </div>
+        </header>
+        <hr />
       </div>
     </div>
   </body>
