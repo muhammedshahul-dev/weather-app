@@ -7,7 +7,7 @@
   </head>
   <body>
     <div id="app">
-      <div>
+      <div class="m-12">
         <header class="flex flex-row justify-around py-9">
           <div class="flex flex-col">
             <h3 class="text-[20px]">WEATHER</h3>
@@ -37,9 +37,34 @@
         </header>
         <hr />
         <main id="">
-          <div class="current">
-            <div>
-              <h2 class="location" id="location"></h2>
+          <div class="flex justify-between my-15">
+            <div class="flex-1/5">
+              <div class="">
+                <p class="text-black font-semibold text-[38px]" id="city"></p>
+                <p id="fulladd" class="text-[18px]"></p>
+                <p id="conditions"></p>
+                <p class="text-[128px] font-light leading-1" id="temp"></p>
+              </div>
+              <div></div>
+            </div>
+            <div class="grid grid-cols-2 gap-10 flex-1/5">
+              <div class="border py-5 px-5">
+                <p class="text-[11px]">FEELS LIKE</p>
+                <h2 class="w-20 h-10 text-[32px] font-semibold" id="feel"></h2>
+              </div>
+
+              <div class="border px-5 py-5">
+                <p class="text-[11px]">HUMIDITY</p>
+                <h2 class="h-10 text-[32px] font-semibold" id="humidity"></h2>
+              </div>
+              <div class="border py-5 px-5">
+                <p class="text-[11px]">WIND SPEED</p>
+                <h2 class="h-10 text-[32px] font-semibold" id="wind"></h2>
+              </div>
+              <div class="border py-5 px-5">
+                <p class="text-[11px]">VISIBILITY</p>
+                <h2 class="h-10 text-[32px] font-semibold" id="visibility"></h2>
+              </div>
             </div>
           </div>
         </main>

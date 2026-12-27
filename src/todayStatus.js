@@ -3,8 +3,13 @@ import "./toggle-btn.js";
 
 export async function todayStatus(location, unitGroup) {
   const data = await weather(location, unitGroup);
-  const today = data.days[0];
+  const today = data?.days?.[0];
+  if (!today) {
+    throw new Error("cant find this city");
+  }
+  console.log(today);
   return {
+    conditions: data.conditions,
     fullLocation: data.resolvedAddress,
     address: data.address,
     temp: today.temp,
@@ -15,4 +20,3 @@ export async function todayStatus(location, unitGroup) {
     visibility: today.visibility,
   };
 }
-todayStatus("koduvally", "us");
