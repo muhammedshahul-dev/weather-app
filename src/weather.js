@@ -1,13 +1,14 @@
 export async function weather(location = "kozhikode", unitGroup = "metric") {
-  const api = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${unitGroup}`;
+  const encodedLocation = encodeURIComponent(location.trim());
+  const api = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodedLocation}?unitGroup=${encodeURIComponent(unitGroup)}`;
   try {
     const response = await fetch(api);
     if (!response.ok) {
-      throw new Error(`http error status ${response.status}`);
+      throw new Error(`HTTP error: ${response.status}`);
     }
-    const data = await response.json();
-    return data;
+    return await response.json();
   } catch (error) {
-    console.error("you have some errors", error);
+    console.error("Unable to retrieve weather data", error);
+    throw error;
   }
 }

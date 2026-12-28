@@ -2,19 +2,17 @@ import { weather } from "./weather.js";
 import "./toggle-btn.js";
 
 export async function todayStatus(
-  location = "kozhikode ",
+  location = "kozhikode",
   unitGroup = "metric",
 ) {
   const data = await weather(location, unitGroup);
   const today = data?.days?.[0];
-  location ?? "kerela";
-  unitGroup ?? "metric";
   if (!today) {
-    throw new Error("cant find this city");
+    throw new Error("Can't find weather data for this city");
   }
-  console.log(today);
   return {
-    conditions: data.conditions,
+    unitGroup,
+    conditions: today.conditions,
     fullLocation: data.resolvedAddress,
     address: data.address,
     temp: today.temp,

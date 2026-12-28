@@ -1,33 +1,42 @@
 export function renderCurrent(status) {
+  const isImperial = status.unitGroup === "us";
+  const tempUnit = isImperial ? "°F" : "°C";
+  const distanceUnit = isImperial ? "mi" : "km";
+  const speedUnit = isImperial ? "mph" : "km/h";
+
   const loc = document.getElementById("city");
   loc.textContent = status.address;
 
   const fullAddress = document.getElementById("fulladd");
   fullAddress.textContent = status.fullLocation;
 
+  const conditions = document.getElementById("conditions");
+  if (conditions) conditions.textContent = status.conditions;
+
   const temp = document.getElementById("temp");
-  temp.textContent = status.temp;
+  temp.textContent = `${Math.round(status.temp)}${tempUnit}`;
 
   const feel = document.getElementById("feel");
-  feel.textContent = status.feelslike;
+  feel.textContent = `${Math.round(status.feelslike)}${tempUnit}`;
 
   const humidity = document.getElementById("humidity");
-  humidity.textContent = status.humidity;
+  humidity.textContent = `${Math.round(status.humidity)}%`;
 
   const wind = document.getElementById("wind");
-  wind.textContent = status.windspeed + " km/h";
+  wind.textContent = `${Math.round(status.windspeed)} ${speedUnit}`;
 
   const visibility = document.getElementById("visibility");
-  visibility.textContent = status.visibility;
+  visibility.textContent = `${status.visibility} ${distanceUnit}`;
 }
 
 function formatHour(datetime = "") {
   return datetime.slice(0, 5); // "14:00:00" -> "14:00"
 }
 
-export function renderHour(hourList) {
+export function renderHour(hourList, unitGroup = "metric") {
   const hours = document.getElementById("hours");
   if (!hours || !Array.isArray(hourList)) return;
+  const tempUnit = unitGroup === "us" ? "°F" : "°C";
 
   hours.replaceChildren();
   hours.className =
@@ -48,7 +57,7 @@ export function renderHour(hourList) {
 
     const temp = document.createElement("p");
     temp.className = "text-sm font-medium text-neutral-900";
-    temp.textContent = `${Math.round(element.temp)}°`;
+    temp.textContent = `${Math.round(element.temp)}${tempUnit}`;
 
     div.append(time, icon, temp);
     hours.appendChild(div);
@@ -57,9 +66,10 @@ export function renderHour(hourList) {
 
 const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-export function renderDays(days) {
+export function renderDays(days, unitGroup = "metric") {
   const mom = document.getElementById("day");
   if (!mom || !Array.isArray(days)) return;
+  const tempUnit = unitGroup === "us" ? "°F" : "°C";
 
   const list = days.slice(0, 7);
   const globalMin = Math.min(...list.map((d) => Number(d.tempmin)));
@@ -96,7 +106,7 @@ export function renderDays(days) {
 
     const tempmin = document.createElement("span");
     tempmin.className = "w-8 text-right text-neutral-500";
-    tempmin.textContent = `${Math.round(el.tempmin)}°`;
+    tempmin.textContent = `${Math.round(el.tempmin)}${tempUnit}`;
 
     const track = document.createElement("div");
     track.className =
@@ -117,7 +127,7 @@ export function renderDays(days) {
 
     const tempmax = document.createElement("span");
     tempmax.className = "w-8 text-right font-medium text-neutral-900";
-    tempmax.textContent = `${Math.round(el.tempmax)}°`;
+    tempmax.textContent = `${Math.round(el.tempmax)}${tempUnit}`;
 
     rangeWrap.append(tempmin, track, tempmax);
     row.append(day, condition, rangeWrap);

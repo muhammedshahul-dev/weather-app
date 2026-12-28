@@ -4,7 +4,6 @@ import { renderCurrent, renderHour, renderDays } from "./renderToday.js";
 import { selectToggleBtn } from "./toggle-btn.js";
 
 const locationInput = document.getElementById("location");
-const searchBtn = document.getElementById("fetch");
 const fBtn = document.getElementById("f-btn");
 const cBtn = document.getElementById("c-btn");
 
@@ -21,8 +20,8 @@ async function loadWeather(city = currentCity, unit = currentUnit) {
     currentUnit = unit;
 
     renderCurrent(status);
-    renderHour(status.hours);
-    renderDays(status.days);
+    renderHour(status.hours, unit);
+    renderDays(status.days, unit);
   } catch (err) {
     console.error(err.message);
     alert(err.message); // or display it in a <p id="error"> element
@@ -32,10 +31,21 @@ async function loadWeather(city = currentCity, unit = currentUnit) {
 // Initial load
 loadWeather("koduvally", "metric");
 
-searchBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  loadWeather(locationInput.value, currentUnit);
-});
+const searchBtn = document.getElementById("fetch");
+if (searchBtn) {
+  searchBtn.addEventListener("click", () => {
+    loadWeather(locationInput.value);
+  });
+}
+
+if (locationInput) {
+  locationInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      loadWeather(locationInput.value);
+    }
+  });
+}
 
 fBtn.addEventListener("click", (e) => {
   e.preventDefault();
