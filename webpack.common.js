@@ -10,7 +10,7 @@ export default {
   },
   plugins: [
     new HtmlWebpackPlugin({
-      index: "./src/index.html",
+      template: "./src/index.html",
     }),
   ],
   module: {
